@@ -1,0 +1,42 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Set style
+plt.style.use('ggplot')
+
+# ------------------------- GRAPH 1: Survival Count -------------------------
+plt.figure(figsize=(6,4))
+sns.countplot(x='Survived', data=data)
+plt.title("Survival Count")
+plt.xticks([0,1], ['Not Survived', 'Survived'])
+plt.show()
+
+# ------------------------- GRAPH 2: Survival by Gender -------------------------
+plt.figure(figsize=(6,4))
+sns.countplot(x='Sex', hue='Survived', data=data)
+plt.title("Survival by Gender")
+plt.xticks([0,1], ['Female', 'Male'])
+plt.legend(['Not Survived', 'Survived'])
+plt.show()
+
+# ------------------------- GRAPH 3: Survival by Passenger Class -------------------------
+plt.figure(figsize=(6,4))
+sns.countplot(x='Pclass', hue='Survived', data=data)
+plt.title("Survival by Passenger Class")
+plt.xlabel("Pclass (1 = Upper, 2 = Middle, 3 = Lower Class)")
+plt.legend(['Not Survived', 'Survived'])
+plt.show()
+
+# ------------------------- GRAPH 4: Age Distribution -------------------------
+plt.figure(figsize=(6,4))
+sns.histplot(data['Age'], bins=30, kde=True)
+plt.title("Age Distribution of Passengers")
+plt.show()
+
+# ------------------------- GRAPH 5: Survival by Age -------------------------
+plt.figure(figsize=(6,4))
+sns.kdeplot(data[data['Survived']==1]['Age'], shade=True, label="Survived")
+sns.kdeplot(data[data['Survived']==0]['Age'], shade=True, label="Not Survived")
+plt.title("Age Distribution by Survival")
+plt.legend()
+plt.show()
